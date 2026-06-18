@@ -16,19 +16,7 @@ class OfflineViewController: UIViewController {
     var retryBlock: (() -> Void)?
     
     static func create() -> OfflineViewController? {
-        let bundle = Bundle(for: OfflineViewController.self)
-        
-        var storyboard:UIStoryboard
-        
-        // Loads the resource_bundle if available (Cocoapod)
-        if (bundle.path(forResource: "AdaEmbedFramework", ofType: "bundle") != nil){
-            let frameworkBundlePath = bundle.path(forResource: "AdaEmbedFramework", ofType: "bundle")!
-            let frameworkBundle = Bundle(path: frameworkBundlePath)
-            storyboard = UIStoryboard(name: "AdaWebHostViewController", bundle: frameworkBundle)
-        } else {
-            // Used for if SDK was manually imported
-            storyboard = UIStoryboard(name: "AdaWebHostViewController", bundle: bundle)
-        }
+        let storyboard = UIStoryboard(name: "AdaWebHostViewController", bundle: .ada)
         return storyboard.instantiateViewController(withIdentifier: "OfflineViewController") as? OfflineViewController
     }
     
